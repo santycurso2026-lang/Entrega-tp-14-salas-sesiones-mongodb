@@ -1,0 +1,49 @@
+<!-- Encabezado principal de la página de registro de usuario -->
+<h1>Crear cuenta</h1>
+
+<!-- Renderizado condicional de error: solo aparece si el controlador o manejarErrorAuth
+     envían un mensaje en la variable "error" (por ejemplo, email inválido, clave corta o duplicada).
+     role="alert" avisa a lectores de pantalla y resalta el mensaje de error -->
+<% if (error) { %><p role="alert"><%= error %></p><% } %>
+
+<!-- Formulario HTML que envía los campos en el cuerpo de la petición (req.body)
+     mediante método POST hacia la ruta web /auth/registro -->
+<form action="/auth/registro" method="post">
+  <!-- label vinculado por "for" con el id="email" para accesibilidad -->
+  <label for="email">Email</label>
+  <!-- type="email" y maxlength="254" aplican validación básica en el navegador (además de la del servidor).
+       value="<%= email %>" conserva el correo si hubo error para evitar reescribirlo;
+       autocomplete="username" ayuda a gestores de contraseñas a identificar el usuario -->
+  <input
+    id="email"
+    name="email"
+    type="email"
+    required
+    maxlength="254"
+    autocomplete="username"
+    value="<%= email %>"
+  >
+
+  <label for="clave">Contraseña</label>
+  <!-- type="password" oculta los caracteres en pantalla y minlength="12" exige al menos 12.
+       No tiene atributo "value" para no reenviar ni exponer la contraseña en el HTML tras un fallo.
+       autocomplete="new-password" indica que se está creando una clave nueva -->
+  <input
+    id="clave"
+    name="clave"
+    type="password"
+    required
+    minlength="12"
+    autocomplete="new-password"
+  >
+
+  <!-- Aviso informativo sobre el mínimo de caracteres y el límite de 72 bytes de bcrypt
+       (caracteres no ASCII como tildes o emojis pueden ocupar más de 1 byte en UTF-8) -->
+  <p>Usá al menos 12 caracteres. El servidor admite hasta 72 bytes; algunos caracteres ocupan más de un byte.</p>
+
+  <!-- Envía el formulario -->
+  <button type="submit">Registrarme</button>
+</form>
+
+<!-- Enlace hacia la ruta GET /auth/login para que quien ya tenga cuenta pase al inicio de sesión -->
+<p><a href="/auth/login">Ya tengo cuenta</a></p>

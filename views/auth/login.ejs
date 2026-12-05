@@ -1,0 +1,43 @@
+<!-- Título de la pantalla de inicio de sesión -->
+<h1>Iniciar sesión</h1>
+
+<!-- Si ocurre un error (400 por formato inválido o 401 por credenciales incorrectas),
+     se muestra el mensaje en un párrafo con role="alert" -->
+<% if (error) { %><p role="alert"><%= error %></p><% } %>
+
+<!-- Envía email y clave por POST a la ruta web /auth/login -->
+<form action="/auth/login" method="post">
+  <!-- Etiqueta asociada al input de email por id -->
+  <label for="email">Email</label>
+  <!-- Conserva value="<%= email %>" para reintentar sin reescribir el correo;
+       autocomplete="username" orienta al navegador o gestor de claves -->
+  <input
+    id="email"
+    name="email"
+    type="email"
+    required
+    maxlength="254"
+    autocomplete="username"
+    value="<%= email %>"
+  >
+
+  <label for="clave">Contraseña</label>
+  <!-- Campo password sin atributo value por seguridad;
+       autocomplete="current-password" indica que es una clave ya existente -->
+  <input
+    id="clave"
+    name="clave"
+    type="password"
+    required
+    minlength="12"
+    autocomplete="current-password"
+  >
+
+  <!-- Recuerda la longitud mínima y el límite de 72 bytes que maneja bcrypt -->
+  <p>Usá al menos 12 caracteres. El servidor admite hasta 72 bytes; algunos caracteres ocupan más de un byte.</p>
+
+  <button type="submit">Ingresar</button>
+</form>
+
+<!-- Enlace hacia /auth/registro para quienes aún no tienen cuenta -->
+<p><a href="/auth/registro">Crear una cuenta</a></p>

@@ -1,0 +1,12 @@
+<article class="detalle">
+  <p class="etiqueta"><%= reserva.sala %></p>
+  <h1><%= reserva.estudiante %></h1>
+  <p class="persona">Personas: <%= typeof reserva.personas === "number" ? reserva.personas.toLocaleString("es-AR") : (reserva.personas ?? "") %></p>
+  <p>Estado: <%= reserva.estado === "confirmada" ? "Confirmada" : "Pendiente" %></p>
+  <% if (usuario) { %>
+    <p><a class="boton" href="/reservas/<%= reserva.id %>/editar">Editar reserva</a></p>
+    <p><a href="/reservas/<%= reserva.id %>/disponibilidad">Cambiar disponibilidad</a></p>
+    <p><a href="/reservas/<%= reserva.id %>/eliminar">Eliminar reserva</a></p>
+  <% } %>
+  <a href="/reservas">Volver a la lista</a>
+</article>

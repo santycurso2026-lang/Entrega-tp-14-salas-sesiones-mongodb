@@ -1,0 +1,15 @@
+<!-- Título de confirmación tras crear la cuenta (responde con estado 201 desde el controlador) -->
+<h1>Cuenta creada</h1>
+
+<!-- Muestra el correo normalizado del usuario recién registrado -->
+<p>Registramos <%= email %>.</p>
+
+<!-- Regla de negocio clave: registrarse da de alta el usuario en MongoDB,
+     pero NO crea sesión ni emite cookie de autenticación automáticamente -->
+<p>Registrar una cuenta todavía no inicia una sesión.</p>
+
+<!-- Enlace de navegación hacia la vista principal de reservas del TP -->
+<p><a href="/reservas">Volver al listado</a></p>
+
+<!-- Enlace hacia /auth/login para que el usuario inicie sesión si lo desea -->
+<p><a href="/auth/login">Iniciar sesión</a></p>
